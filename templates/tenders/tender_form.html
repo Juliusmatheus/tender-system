@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'create' %}New Tender{% else %}Edit Tender{% endif %} - NTOP{% endblock %}
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'publisher_dashboard' %}">&larr; Back</a>
+  </div>
+
+  <h1 class="h4 mb-3">{% if mode == 'create' %}Create tender{% else %}Edit tender{% endif %}</h1>
+
+  {% if form.errors %}
+    <div class="alert alert-danger">
+      <div class="fw-semibold">Please fix the errors below:</div>
+      <ul class="mb-0">
+        {% for field in form %}
+          {% for error in field.errors %}
+            <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+          {% endfor %}
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="card card-body">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="mb-3">
+      <label class="form-label">Tender documents (optional)</label>
+      <input class="form-control" type="file" name="tender_documents" multiple />
+      <div class="form-text">You can select multiple files.</div>
+    </div>
+
+    {% if documents %}
+      <div class="mb-3">
+        <div class="fw-semibold mb-2">Uploaded documents</div>
+        <ul class="mb-0">
+          {% for d in documents %}
+            <li>
+              <a href="{{ d.file.url }}" target="_blank">Download</a>
+              <span class="text-muted small">({{ d.uploaded_at }})</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <button class="btn btn-primary" type="submit">Save</button>
+  </form>
+{% endblock %}
+
+

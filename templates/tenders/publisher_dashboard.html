@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Publisher Dashboard - NTOP{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <h1 class="h3 mb-1">Publisher Dashboard</h1>
+      <div class="text-muted">Create and manage your tenders.</div>
+    </div>
+    <a class="btn btn-primary" href="{% url 'tender_create' %}">New tender</a>
+  </div>
+
+  {% if tenders %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Deadline</th>
+            <th>Applications</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in tenders %}
+            <tr>
+              <td>
+                <a href="{% url 'tender_detail' t.id %}">{{ t.title }}</a>
+                {% if t.reference_no %}<div class="text-muted small">Ref: {{ t.reference_no }}</div>{% endif %}
+              </td>
+              <td><span class="badge text-bg-secondary">{{ t.status }}</span></td>
+              <td>{{ t.deadline_at }}</td>
+              <td><span class="badge text-bg-primary">{{ t.applications_count }}</span></td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'tender_edit' t.id %}">Edit</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'tender_applications' t.id %}">Applications</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No tenders yet. Create your first one.</div>
+  {% endif %}
+{% endblock %}
+
+

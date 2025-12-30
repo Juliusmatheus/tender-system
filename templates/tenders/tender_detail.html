@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ tender.title }} - NTOP{% endblock %}
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'home' %}">&larr; Back</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <div>
+          <h1 class="h4 mb-1">{{ tender.title }}</h1>
+          <div class="text-muted">
+            Publisher: {{ tender.publisher.username }}
+            {% if tender.reference_no %} · Ref: {{ tender.reference_no }}{% endif %}
+          </div>
+        </div>
+        <div class="text-end">
+          <span class="badge text-bg-secondary">{{ tender.status }}</span>
+          <div class="small text-muted">Deadline: {{ tender.deadline_at }}</div>
+        </div>
+      </div>
+
+      {% if tender.description %}
+        <hr />
+        <div style="white-space: pre-wrap">{{ tender.description }}</div>
+      {% endif %}
+
+      {% if documents %}
+        <hr />
+        <div class="fw-semibold mb-2">Tender documents</div>
+        <ul class="mb-0">
+          {% for d in documents %}
+            <li><a href="{{ d.file.url }}" target="_blank">Download</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <hr />
+      {% if user.is_authenticated %}
+        {% if user.role == 'APPLICANT' %}
+          {% if tender.status == 'OPEN' %}
+            {% if already_applied %}
+              <div class="alert alert-success mb-0">You already applied to this tender.</div>
+            {% else %}
+              <a class="btn btn-primary" href="{% url 'apply_to_tender' tender.id %}">Apply now</a>
+            {% endif %}
+          {% else %}
+            <div class="text-muted">Applications are not open for this tender.</div>
+          {% endif %}
+        {% elif user.role == 'PUBLISHER' and user.id == tender.publisher_id %}
+          <a class="btn btn-outline-primary" href="{% url 'tender_applications' tender.id %}">View applications</a>
+        {% else %}
+          <div class="text-muted">Login as an Applicant to apply.</div>
+        {% endif %}
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'login' %}?next={% url 'tender_detail' tender.id %}">Login to apply</a>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+
+

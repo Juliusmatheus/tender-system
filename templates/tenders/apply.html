@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Apply - {{ tender.title }}{% endblock %}
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'tender_detail' tender.id %}">&larr; Back to tender</a>
+  </div>
+
+  <h1 class="h4 mb-3">Apply: {{ tender.title }}</h1>
+
+  <form method="post" enctype="multipart/form-data" class="card card-body">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Submit application</button>
+  </form>
+{% endblock %}
+
+

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Decision - Application {{ application.id }}{% endblock %}
+{% block content %}
+  <div class="mb-3">
+    <a href="{% url 'tender_applications' application.tender_id %}">&larr; Back</a>
+  </div>
+
+  <h1 class="h4 mb-3">Set status: {{ status }}</h1>
+  <div class="text-muted mb-3">
+    Tender: {{ application.tender.title }} · Applicant: {{ application.applicant.username }}
+  </div>
+
+  <form method="post" class="card card-body">
+    {% csrf_token %}
+    <label class="form-label">Decision note (optional)</label>
+    <textarea class="form-control mb-3" name="decision_note" rows="4">{{ application.decision_note }}</textarea>
+    <button class="btn btn-primary" type="submit">Confirm</button>
+  </form>
+{% endblock %}
+
+

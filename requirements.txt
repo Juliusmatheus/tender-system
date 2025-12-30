@@ -1,0 +1,15 @@
+Django==5.1.4
+
+# PostgreSQL
+psycopg2-binary==2.9.10
+
+# Env config
+python-dotenv==1.0.1
+
+# MongoDB logs
+pymongo==4.10.1
+
+# S3/MinIO storage
+django-storages==1.14.4
+boto3==1.35.98
+

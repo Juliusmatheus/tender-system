@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Tenders - NTOP{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <h1 class="h3 mb-1">Tenders</h1>
+      <div class="text-muted">Browse published tenders (Open/Closed/Awarded).</div>
+    </div>
+  </div>
+
+  {% if recommended %}
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-end">
+          <div>
+            <div class="fw-semibold">Recommended for you</div>
+            <div class="text-muted small">Based on your business/services profile.</div>
+          </div>
+        </div>
+        <div class="list-group mt-3">
+          {% for t, score, exp in recommended %}
+            <a class="list-group-item list-group-item-action" href="{% url 'tender_detail' t.id %}">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="fw-semibold">{{ t.title }}</div>
+                  <div class="text-muted small">
+                    Match: {{ score }}{% if exp.top_matching_terms %} · Keywords: {{ exp.top_matching_terms|join:", " }}{% endif %}
+                  </div>
+                </div>
+                <div class="text-end">
+                  <span class="badge text-bg-primary">{{ t.status }}</span>
+                </div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  {% if tenders %}
+    <div class="list-group">
+      {% for t in tenders %}
+        <a class="list-group-item list-group-item-action" href="{% url 'tender_detail' t.id %}">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="fw-semibold">{{ t.title }}</div>
+              <div class="text-muted small">
+                Publisher: {{ t.publisher.username }}{% if t.reference_no %} · Ref: {{ t.reference_no }}{% endif %}
+              </div>
+            </div>
+            <div class="text-end">
+              <span class="badge text-bg-secondary">{{ t.status }}</span>
+              <div class="small text-muted">Deadline: {{ t.deadline_at }}</div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">No tenders yet.</div>
+  {% endif %}
+{% endblock %}
+
+
